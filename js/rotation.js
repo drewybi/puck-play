@@ -407,9 +407,10 @@
     else list.unshift(item);
     PP.store.set("rotations", list);
     PP.store.set("rotationId", currentId);
+    if (PP.auth && PP.auth.isSignedIn()) PP.auth.saveRotation(item);
     $("#rTitle").value = title;
     refreshSaves();
-    PP.toast("Saved: " + title);
+    PP.toast((PP.auth && PP.auth.isSignedIn() ? "Saved & synced: " : "Saved: ") + title);
   };
   $("#rMine").addEventListener("change", (e) => {
     const id = e.target.value;
@@ -425,8 +426,10 @@
   $("#rDel").onclick = () => {
     if (!currentId) return PP.toast("Save the rotation first, or pick one from the list");
     if (!confirm("Delete this saved rotation?")) return;
-    const list = PP.store.get("rotations", []).filter((r) => r.id !== currentId);
+    const delId = currentId;
+    const list = PP.store.get("rotations", []).filter((r) => r.id !== delId);
     PP.store.set("rotations", list);
+    if (PP.auth && PP.auth.isSignedIn()) PP.auth.deleteRotation(delId);
     currentId = null;
     PP.store.set("rotationId", null);
     $("#rTitle").value = "";
@@ -434,5 +437,17 @@
     PP.toast("Deleted");
   };
 
+  function loadByParam() {
+    const rid = new URLSearchParams(location.search).get("rot");
+    if (!rid) return;
+    const item = PP.store.get("rotations", []).find((r) => r.id === rid);
+    if (!item) return;
+    S = migrate(item.rotation);
+    currentId = item.id;
+    $("#rTitle").value = item.title || "";
+    renderAll();
+  }
+  window.addEventListener("pp:synced", () => { refreshSaves(); loadByParam(); });
+  loadByParam();
   renderAll();
 })();

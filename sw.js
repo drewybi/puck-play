@@ -1,5 +1,5 @@
 /* Puck Play — offline shell. HTML is network-first so a refresh picks up edits. */
-const CACHE = "puck-play-v3";
+const CACHE = "puck-play-v4";
 const PRECACHE = [
   "./",
   "./index.html",
@@ -9,12 +9,14 @@ const PRECACHE = [
   "./practice-planner.html",
   "./css/style.css",
   "./js/rink.js",
+  "./js/auth.js",
   "./js/plays.js",
   "./js/library.js",
   "./js/creator.js",
   "./js/rotation.js",
   "./js/planner.js",
   "./assets/crest.svg",
+  "./assets/watermark-skater.jpg",
   "./assets/favicon.png",
   "./assets/apple-touch-icon.png",
   "./assets/icon-192.png",
@@ -38,7 +40,7 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+  if (url.origin !== self.location.origin || url.pathname.startsWith("/api/")) return;
   event.respondWith(
     fetch(req).then((res) => {
       const copy = res.clone();

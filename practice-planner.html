@@ -27,7 +27,6 @@
 </header>
 <main>
   <section class="page-hero">
-    <img class="wm" src="assets/crest.svg" alt="">
     <div class="wrap">
       <div class="eyebrow">Tool · Practice planner</div>
       <h1>Plan every minute <span class="accent">on the ice.</span></h1>
@@ -61,6 +60,7 @@
           <div><label for="pTeam">Team</label><input id="pTeam" type="text" maxlength="40"></div>
           <div><label for="pDuration">Ice booked (min)</label><input id="pDuration" type="number" min="10" max="180" step="5"></div>
         </div>
+        <div class="row" style="margin-top:.65rem;align-items:end"><div><label for="pMine">Saved plans</label><select id="pMine"><option value="">Saved plans (0)</option></select></div><div class="btn-row"><button class="btn btn-red btn-sm" type="button" id="pSave">Save plan</button><button class="btn btn-line btn-sm" type="button" id="pDel">Delete</button></div></div>
         <div class="btn-row" style="margin-top:.75rem">
           <button class="btn btn-line btn-sm" type="button" data-tpl="u10">U10 house</button>
           <button class="btn btn-line btn-sm" type="button" data-tpl="u15">U15 rep</button>
@@ -130,6 +130,7 @@
   <div class="wrap legal"><span>Plays, rotations, and practice plans are saved on this device.</span><span>© 2026 Puck Play</span></div>
 </footer>
 <script src="js/rink.js"></script>
+<script src="js/auth.js"></script>
 <script src="js/plays.js"></script>
 <script src="js/planner.js"></script>
 </body>

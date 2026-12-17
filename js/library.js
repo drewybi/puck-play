@@ -180,6 +180,7 @@
     PP.exportPNG($("#mRink"), PP.slug(p.name) + ".png", p.name);
   };
 
+  window.addEventListener("pp:synced", render);
   render();
   if (location.hash && find(location.hash.slice(1))) open(location.hash.slice(1));
 })();

@@ -528,7 +528,13 @@
     else list.unshift(copy);
     if (PP.store.set("plays", list)) {
       refreshMine();
-      PP.toast("Saved to this browser: " + play.name);
+  window.addEventListener("pp:synced", refreshMine);
+      if (PP.auth && PP.auth.isSignedIn()) {
+        PP.auth.savePlay(copy);
+        PP.toast("Saved & synced: " + play.name);
+      } else {
+        PP.toast("Saved to this browser: " + play.name);
+      }
     }
   };
   $("#dup").onclick = () => {
@@ -545,8 +551,10 @@
   $("#delPlay").onclick = () => {
     if (!play.id || PP.isLibrary(play.id)) return PP.toast("This play isn't in My plays yet");
     if (!confirm('Delete "' + play.name + '" from this browser?')) return;
-    const list = PP.myPlays().filter((p) => p.id !== play.id);
+    const delId = play.id;
+    const list = PP.myPlays().filter((p) => p.id !== delId);
     PP.store.set("plays", list);
+    if (PP.auth && PP.auth.isSignedIn()) PP.auth.deletePlay(delId);
     refreshMine();
     PP.toast("Deleted from My plays");
   };

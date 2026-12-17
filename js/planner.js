@@ -85,6 +85,7 @@
     };
   }
   let plan = PP.store.get("plan", null) || tpl("u15");
+  let currentPlanId = PP.store.get("planId", null);
   if (!plan.blocks) plan = tpl("u15");
   plan.blocks.forEach((b) => { if (!b.zone) b.zone = "full"; });
 
@@ -240,6 +241,72 @@
     r.readAsText(f);
     e.target.value = "";
   });
+  function refreshSavedPlans() {
+    const sel = $("#pMine");
+    if (!sel) return;
+    const list = PP.store.get("plans", []);
+    sel.innerHTML = '<option value="">Saved plans (' + list.length + ")</option>" +
+      list.map((it) => '<option value="' + PP.esc(it.id) + '"' + (it.id === currentPlanId ? " selected" : "") + ">" + PP.esc(it.title || "Practice plan") + "</option>").join("");
+  }
+  if ($("#pSave")) {
+    $("#pSave").onclick = () => {
+      const title = (plan.title || "").trim() || "Practice plan";
+      if (!currentPlanId) currentPlanId = "pl" + Date.now();
+      const list = PP.store.get("plans", []);
+      const item = { id: currentPlanId, title, plan: JSON.parse(JSON.stringify(plan)), savedAt: Date.now() };
+      const i = list.findIndex((x) => x.id === currentPlanId);
+      if (i >= 0) list[i] = item;
+      else list.unshift(item);
+      PP.store.set("plans", list);
+      PP.store.set("planId", currentPlanId);
+      if (PP.auth && PP.auth.isSignedIn()) PP.auth.savePlan(item);
+      refreshSavedPlans();
+      PP.toast((PP.auth && PP.auth.isSignedIn() ? "Saved & synced: " : "Saved: ") + title);
+    };
+  }
+  if ($("#pMine")) {
+    $("#pMine").addEventListener("change", (e) => {
+      const id = e.target.value;
+      if (!id) return;
+      const item = PP.store.get("plans", []).find((x) => x.id === id);
+      if (!item || !item.plan) return;
+      plan = JSON.parse(JSON.stringify(item.plan));
+      plan.blocks.forEach((b) => { if (!b.zone) b.zone = "full"; });
+      currentPlanId = item.id;
+      PP.store.set("planId", currentPlanId);
+      render();
+      PP.toast("Loaded: " + item.title);
+    });
+  }
+  if ($("#pDel")) {
+    $("#pDel").onclick = () => {
+      if (!currentPlanId) return PP.toast("Save a plan first, or pick one from the list");
+      if (!confirm("Delete this saved practice plan?")) return;
+      const delId = currentPlanId;
+      const list = PP.store.get("plans", []).filter((x) => x.id !== delId);
+      PP.store.set("plans", list);
+      if (PP.auth && PP.auth.isSignedIn()) PP.auth.deletePlan(delId);
+      currentPlanId = null;
+      PP.store.set("planId", null);
+      refreshSavedPlans();
+      PP.toast("Deleted");
+    };
+  }
+  function loadPlanParam() {
+    const pid = new URLSearchParams(location.search).get("plan");
+    if (!pid) return;
+    const item = PP.store.get("plans", []).find((x) => x.id === pid);
+    if (!item || !item.plan) return;
+    plan = JSON.parse(JSON.stringify(item.plan));
+    plan.blocks.forEach((b) => { if (!b.zone) b.zone = "full"; });
+    currentPlanId = item.id;
+    PP.store.set("planId", currentPlanId);
+    render();
+    refreshSavedPlans();
+  }
+  window.addEventListener("pp:synced", () => { refreshSavedPlans(); loadPlanParam(); });
   resetForm();
+  loadPlanParam();
   render();
+  refreshSavedPlans();
 })();
