@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0C0D0F">
+<meta name="description" content="Seventeen animated ice hockey systems: breakouts, forechecks, entries, power play, penalty kill, and faceoffs.">
+<title>Play Library — Puck Play</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/crest.svg" alt=""><span><b>Puck Play</b><small>Coaching Hub</small></span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="play-creator.html">Play Creator</a></li>
+      <li><a href="practice-planner.html">Practice Planner</a></li>
+      <li><a href="line-rotations.html">Line Rotations</a></li>
+      <li><a class="active" href="play-library.html" aria-current="page">Play Library</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <img class="wm" src="assets/crest.svg" alt="">
+    <div class="wrap">
+      <div class="eyebrow">Play library</div>
+      <h1>The Puck <span class="accent">Playbook.</span></h1>
+      <p>Seventeen systems drawn the way the game is actually played — breakouts, forechecks, entries, special teams, and faceoffs. Filter them, watch them move, then make them yours.</p>
+    </div>
+  </section>
+  <div class="wrap" style="padding-bottom:3rem">
+    <div class="filters">
+      <button class="chip on" type="button" data-f="all">All</button>
+      <button class="chip" type="button" data-f="breakout">Breakouts</button>
+      <button class="chip" type="button" data-f="forecheck">Forecheck</button>
+      <button class="chip" type="button" data-f="offense">Offence</button>
+      <button class="chip" type="button" data-f="powerplay">Power play</button>
+      <button class="chip" type="button" data-f="penaltykill">Penalty kill</button>
+      <button class="chip" type="button" data-f="faceoff">Faceoffs</button>
+      <button class="chip" type="button" data-f="defense">Defence</button>
+      <button class="chip" type="button" data-f="mine">My plays</button>
+      <input id="libSearch" type="search" placeholder="Search plays, e.g. cycle, seam, rim" aria-label="Search plays">
+    </div>
+    <p class="countline" id="libCount">17 plays</p>
+    <div class="grid g3" id="libGrid" style="margin-top:1rem"></div>
+  </div>
+</main>
+<div class="modal" id="playModal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="modal-box">
+    <div class="rink-side">
+      <svg id="mRink" role="img" aria-label="Play animation"></svg>
+      <div class="playbar no-print" style="padding:.4rem .2rem .2rem">
+        <button class="btn btn-red btn-sm" type="button" id="mPlay">Play</button>
+        <button class="btn btn-line btn-sm" type="button" id="mPrev">Back</button>
+        <button class="btn btn-line btn-sm" type="button" id="mNext">Forward</button>
+        <button class="tb ghost on" type="button" id="mLoop" aria-pressed="true">Loop</button>
+        <label class="speed" style="color:#c5ccd3">Speed <input id="mSpeed" type="range" min="0.5" max="2" step="0.25" value="1" aria-label="Playback speed"></label>
+        <span class="lbl" id="mStep" style="color:#fff">Step 1</span>
+      </div>
+      <input class="scrub" id="mScrub" type="range" min="0" max="1000" value="0" aria-label="Animation scrubber">
+    </div>
+    <div class="info">
+      <button class="modal-close" type="button" id="mClose" aria-label="Close">×</button>
+      <h2 id="mTitle" style="padding-right:1.6rem">Play</h2>
+      <div class="meta" id="mMeta" style="display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.6rem"></div>
+      <p id="mSummary"></p>
+      <h3 style="font-size:1.15rem">The read</h3>
+      <ol class="stepnotes" id="mSteps"></ol>
+      <h3 style="font-size:1.15rem">Coaching points</h3>
+      <ul id="mPoints"></ul>
+      <div class="btn-row" style="margin-top:.6rem">
+        <a class="btn btn-red btn-sm" id="mOpen" href="play-creator.html">Open in Play Creator</a>
+        <button class="btn btn-line btn-sm" type="button" id="mPng">Export PNG</button>
+      </div>
+    </div>
+  </div>
+</div>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="foot-brand" href="index.html"><img src="assets/crest.svg" alt=""><b>Puck Play</b></a>
+      <p>The coaching hub for ice hockey. Draw plays, roll lines, and plan practice. Everything stays in this browser.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="play-creator.html">Play Creator</a></li>
+        <li><a href="practice-planner.html">Practice Planner</a></li>
+        <li><a href="line-rotations.html">Line Rotations</a></li>
+        <li><a href="play-library.html">Play Library</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Playbook</h4>
+      <ul>
+        <li><a href="play-library.html#d-to-d-reverse">Breakouts</a></li>
+        <li><a href="play-library.html#torpedo-122">Forechecks</a></li>
+        <li><a href="play-library.html#umbrella-131">Power play</a></li>
+        <li><a href="play-library.html#diamond-pk">Penalty kill</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>On the bench</h4>
+      <ul>
+        <li>No account. No install.</li>
+        <li>Add to Home Screen from the browser.</li>
+        <li>Prints clean from every tool.</li>
+        <li>Works offline after the first load.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal"><span>Plays, rotations, and practice plans are saved on this device.</span><span>© 2026 Puck Play</span></div>
+</footer>
+<script src="js/rink.js"></script>
+<script src="js/plays.js"></script>
+<script src="js/library.js"></script>
+</body>
+</html>

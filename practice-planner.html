@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0C0D0F">
+<meta name="description" content="Plan an ice hockey practice. Timed blocks, rink zones, linked plays, and a sheet you can print for the bench.">
+<title>Practice Planner — Puck Play</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/crest.svg" alt=""><span><b>Puck Play</b><small>Coaching Hub</small></span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="play-creator.html">Play Creator</a></li>
+      <li><a class="active" href="practice-planner.html" aria-current="page">Practice Planner</a></li>
+      <li><a href="line-rotations.html">Line Rotations</a></li>
+      <li><a href="play-library.html">Play Library</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <img class="wm" src="assets/crest.svg" alt="">
+    <div class="wrap">
+      <div class="eyebrow">Tool · Practice planner</div>
+      <h1>Plan every minute <span class="accent">on the ice.</span></h1>
+      <p>Build the session from the playbook or from plays you saved. Set the minutes and the zone, watch the clock, and print a sheet the other coaches can skate from.</p>
+    </div>
+  </section>
+  <div class="wrap tool-shell">
+    <div>
+      <div class="print-only print-head"><img src="assets/crest.svg" alt=""><div><b id="printTitle">Practice</b><div id="printMeta"></div></div></div>
+      <div class="summary">
+        <div><b id="sTotal">0</b><span>On the ice</span></div>
+        <div><b id="sEnd">—</b><span>Comes off</span></div>
+        <div><b id="sBlocks">0</b><span>Blocks</span></div>
+        <div><b id="sGame">0%</b><span>Systems &amp; games</span></div>
+        <div><b id="sBooked">60</b><span>Ice booked</span></div>
+      </div>
+      <div class="timeline" id="tline" aria-hidden="true"></div>
+      <div class="legend" id="legend"></div>
+      <div class="blocks" id="blocks" style="margin-top:1rem"></div>
+    </div>
+    <aside class="no-print">
+      <div class="panel">
+        <h3>Session</h3>
+        <label for="pTitle">Title</label>
+        <input id="pTitle" type="text" maxlength="80">
+        <div class="row" style="margin-top:.45rem">
+          <div><label for="pDate">Date</label><input id="pDate" type="date"></div>
+          <div><label for="pStart">On the ice</label><input id="pStart" type="time"></div>
+        </div>
+        <div class="row" style="margin-top:.45rem">
+          <div><label for="pTeam">Team</label><input id="pTeam" type="text" maxlength="40"></div>
+          <div><label for="pDuration">Ice booked (min)</label><input id="pDuration" type="number" min="10" max="180" step="5"></div>
+        </div>
+        <div class="btn-row" style="margin-top:.75rem">
+          <button class="btn btn-line btn-sm" type="button" data-tpl="u10">U10 house</button>
+          <button class="btn btn-line btn-sm" type="button" data-tpl="u15">U15 rep</button>
+          <button class="btn btn-line btn-sm" type="button" data-tpl="gameday">Game-day skate</button>
+          <button class="btn btn-line btn-sm" type="button" id="pPrint">Print sheet</button>
+          <button class="btn btn-line btn-sm" type="button" id="pExport">Export JSON</button>
+          <label class="btn btn-line btn-sm filebtn">Import JSON<input id="pImport" type="file" accept="application/json,.json"></label>
+          <button class="btn btn-line btn-sm" type="button" id="pClear">Clear plan</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 id="formHead">Add a block</h3>
+        <label for="bType">Type</label>
+        <select id="bType"></select>
+        <label for="bTitle" style="margin-top:.45rem">Title</label>
+        <input id="bTitle" type="text" maxlength="80" placeholder="What are they skating?">
+        <div class="row" style="margin-top:.45rem">
+          <div><label for="bMin">Minutes</label><input id="bMin" type="number" min="1" max="180" value="10"></div>
+          <div><label for="bZone">Rink zone</label><select id="bZone"></select></div>
+        </div>
+        <label for="bPlay" style="margin-top:.45rem">Linked play</label>
+        <select id="bPlay"></select>
+        <label for="bNotes" style="margin-top:.45rem">Notes for the ice</label>
+        <textarea id="bNotes" maxlength="400" placeholder="Whistle cues, constraints, what good looks like."></textarea>
+        <div class="btn-row" style="margin-top:.55rem">
+          <button class="btn btn-red btn-sm" type="button" id="bAdd">Add to plan</button>
+          <button class="btn btn-line btn-sm" type="button" id="bCancel">Cancel</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="foot-brand" href="index.html"><img src="assets/crest.svg" alt=""><b>Puck Play</b></a>
+      <p>The coaching hub for ice hockey. Draw plays, roll lines, and plan practice. Everything stays in this browser.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="play-creator.html">Play Creator</a></li>
+        <li><a href="practice-planner.html">Practice Planner</a></li>
+        <li><a href="line-rotations.html">Line Rotations</a></li>
+        <li><a href="play-library.html">Play Library</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Playbook</h4>
+      <ul>
+        <li><a href="play-library.html#d-to-d-reverse">Breakouts</a></li>
+        <li><a href="play-library.html#torpedo-122">Forechecks</a></li>
+        <li><a href="play-library.html#umbrella-131">Power play</a></li>
+        <li><a href="play-library.html#diamond-pk">Penalty kill</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>On the bench</h4>
+      <ul>
+        <li>No account. No install.</li>
+        <li>Add to Home Screen from the browser.</li>
+        <li>Prints clean from every tool.</li>
+        <li>Works offline after the first load.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal"><span>Plays, rotations, and practice plans are saved on this device.</span><span>© 2026 Puck Play</span></div>
+</footer>
+<script src="js/rink.js"></script>
+<script src="js/plays.js"></script>
+<script src="js/planner.js"></script>
+</body>
+</html>

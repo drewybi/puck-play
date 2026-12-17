@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0C0D0F">
+<meta name="description" content="Draw and animate ice hockey plays on a regulation rink. Skate, carry, pass, shoot, dump, and screen. Save, export, and print.">
+<title>Play Creator — Puck Play</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/crest.svg" alt=""><span><b>Puck Play</b><small>Coaching Hub</small></span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a class="active" href="play-creator.html" aria-current="page">Play Creator</a></li>
+      <li><a href="practice-planner.html">Practice Planner</a></li>
+      <li><a href="line-rotations.html">Line Rotations</a></li>
+      <li><a href="play-library.html">Play Library</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <img class="wm" src="assets/crest.svg" alt="">
+    <div class="wrap">
+      <div class="eyebrow">Tool · Play Creator</div>
+      <h1>Draw it. Animate it. <span class="accent">Share it.</span></h1>
+      <p>Drop skaters on a regulation sheet, draw the route, and play it back step by step. Works with a mouse, a finger, or a pencil — on the bench or on the bus.</p>
+    </div>
+  </section>
+  <div class="wrap tool-shell">
+    <div>
+      <div class="print-only print-head"><img src="assets/crest.svg" alt=""><div><b>PUCK PLAY</b><div>Play sheet</div></div></div>
+      <div class="toolbar no-print" role="toolbar" aria-label="Drawing tools">
+        <button class="tb on" type="button" data-tool="move">Move</button>
+        <button class="tb" type="button" data-tool="us">+ <span id="usLabel">LW</span></button>
+        <button class="tb" type="button" data-tool="them">+ <span id="themLabel">X1</span></button>
+        <button class="tb" type="button" data-tool="puck">Puck</button>
+        <button class="tb" type="button" data-tool="cone">Cone</button>
+        <button class="tb" type="button" data-tool="net">Mini-net</button>
+        <button class="tb" type="button" data-tool="skate">Skate</button>
+        <button class="tb" type="button" data-tool="carry">Carry</button>
+        <button class="tb" type="button" data-tool="pass">Pass</button>
+        <button class="tb" type="button" data-tool="shot">Shot</button>
+        <button class="tb" type="button" data-tool="dump">Dump / rim</button>
+        <button class="tb" type="button" data-tool="back">Back skate</button>
+        <button class="tb" type="button" data-tool="screen">Screen</button>
+        <button class="tb" type="button" data-tool="erase">Erase</button>
+        <button class="tb sep" type="button" id="undo">Undo</button>
+      </div>
+      <div class="rink-wrap">
+        <svg id="rink" role="application" aria-label="Hockey rink. Use the tools to draw a play."></svg>
+      </div>
+      <div class="playbar no-print">
+        <button class="btn btn-red btn-sm" type="button" id="playBtn">Play</button>
+        <button class="btn btn-line btn-sm" type="button" id="prevBtn" aria-label="Step back">Step back</button>
+        <button class="btn btn-line btn-sm" type="button" id="nextBtn" aria-label="Step forward">Step forward</button>
+        <button class="tb ghost" type="button" id="loopBtn" aria-pressed="false">Loop</button>
+        <label class="speed">Speed <input id="speed" type="range" min="0.5" max="2" step="0.25" value="1" aria-label="Playback speed"><span id="speedLab">1×</span></label>
+        <span class="lbl" id="stepLabel">Step 1 / 1</span>
+      </div>
+      <input class="scrub no-print" id="scrub" type="range" min="0" max="1000" value="0" aria-label="Animation scrubber">
+      <p class="legend no-print"><span><b>Skate</b> solid</span><span><b>Carry</b> wavy</span><span><b>Pass</b> dashed</span><span><b>Shot</b> double</span><span><b>Dump</b> dotted</span><span><b>Back</b> zigzag</span><span><b>Screen</b> bar</span></p>
+      <p class="hint no-print" id="toolHint">Drag skaters to set the opening spots on step 1. On later steps, drag a red handle to change where a route ends.</p>
+      <p class="hint no-print">Space plays and pauses. Arrow keys step. Ctrl+Z undoes.</p>
+    </div>
+    <aside>
+      <div class="panel">
+        <h3>Play details</h3>
+        <label for="playName">Play name</label>
+        <input id="playName" type="text" maxlength="80" autocomplete="off">
+        <div class="row" style="margin-top:.55rem">
+          <div>
+            <label for="zoneType">Rink</label>
+            <select id="zoneType">
+              <option value="oz">Offensive zone</option>
+              <option value="dz">Defensive zone</option>
+              <option value="full">Full ice</option>
+            </select>
+          </div>
+          <div>
+            <label for="playCat">Folder</label>
+            <select id="playCat">
+              <option value="custom">My play</option>
+              <option value="breakout">Breakout</option>
+              <option value="forecheck">Forecheck</option>
+              <option value="offense">Offence</option>
+              <option value="powerplay">Power play</option>
+              <option value="penaltykill">Penalty kill</option>
+              <option value="faceoff">Faceoff</option>
+              <option value="defense">Defence</option>
+            </select>
+          </div>
+        </div>
+        <label for="libPick" style="margin-top:.55rem">Supplied plays</label>
+        <select id="libPick"></select>
+      </div>
+      <div class="panel">
+        <h3>Steps</h3>
+        <ol class="steps" id="steps"></ol>
+        <button class="btn btn-line btn-sm no-print" type="button" id="addStep" style="margin-top:.55rem">+ Add step</button>
+        <label for="stepNote" style="margin-top:.7rem">Coaching note for this step</label>
+        <textarea id="stepNote" maxlength="280"></textarea>
+      </div>
+      <div class="panel">
+        <h3>Save &amp; share</h3>
+        <label for="myPlays">This browser</label>
+        <select id="myPlays"></select>
+        <div class="btn-row no-print" style="margin-top:.7rem">
+          <button class="btn btn-red btn-sm" type="button" id="save">Save</button>
+          <button class="btn btn-line btn-sm" type="button" id="dup">Duplicate</button>
+          <button class="btn btn-line btn-sm" type="button" id="exportPng">Export PNG</button>
+          <button class="btn btn-line btn-sm" type="button" id="exportJson">Export JSON</button>
+          <label class="btn btn-line btn-sm filebtn">Import JSON<input id="importJson" type="file" accept="application/json,.json"></label>
+          <button class="btn btn-line btn-sm" type="button" id="share">Copy link</button>
+          <button class="btn btn-line btn-sm" type="button" id="printBtn">Print sheet</button>
+          <button class="btn btn-line btn-sm" type="button" id="delPlay">Delete</button>
+          <button class="btn btn-line btn-sm" type="button" id="clear">New / clear</button>
+        </div>
+        <p class="hint">Saved plays live in this browser. A share link carries the whole play — no login.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="foot-brand" href="index.html"><img src="assets/crest.svg" alt=""><b>Puck Play</b></a>
+      <p>The coaching hub for ice hockey. Draw plays, roll lines, and plan practice. Everything stays in this browser.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="play-creator.html">Play Creator</a></li>
+        <li><a href="practice-planner.html">Practice Planner</a></li>
+        <li><a href="line-rotations.html">Line Rotations</a></li>
+        <li><a href="play-library.html">Play Library</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Playbook</h4>
+      <ul>
+        <li><a href="play-library.html#d-to-d-reverse">Breakouts</a></li>
+        <li><a href="play-library.html#torpedo-122">Forechecks</a></li>
+        <li><a href="play-library.html#umbrella-131">Power play</a></li>
+        <li><a href="play-library.html#diamond-pk">Penalty kill</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>On the bench</h4>
+      <ul>
+        <li>No account. No install.</li>
+        <li>Add to Home Screen from the browser.</li>
+        <li>Prints clean from every tool.</li>
+        <li>Works offline after the first load.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal"><span>Plays, rotations, and practice plans are saved on this device.</span><span>© 2026 Puck Play</span></div>
+</footer>
+<script src="js/rink.js"></script>
+<script src="js/plays.js"></script>
+<script src="js/creator.js"></script>
+</body>
+</html>

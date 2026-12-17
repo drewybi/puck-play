@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0C0D0F">
+<meta name="description" content="Puck Play is an ice hockey coaching hub: animated play designer, play library, line rotations, and practice planner. Red, black, and silver. Saved in your browser.">
+<title>Puck Play — Ice hockey coaching hub</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="assets/crest.svg" alt=""><span><b>Puck Play</b><small>Coaching Hub</small></span></a>
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+    <ul class="nav-links">
+      <li><a class="active" href="index.html" aria-current="page">Home</a></li>
+      <li><a href="play-creator.html">Play Creator</a></li>
+      <li><a href="practice-planner.html">Practice Planner</a></li>
+      <li><a href="line-rotations.html">Line Rotations</a></li>
+      <li><a href="play-library.html">Play Library</a></li>
+    </ul>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="hero-rays" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Puck Play · Coaching hub</div>
+        <h1>Coach the<br><span class="accent">ice.</span></h1>
+        <p class="lead">Puck Play gives every hockey coach — from the Saturday-morning volunteer to the junior bench — a full sheet to draw plays, plan practice, and share shifts fairly. Free, fast, and built in red, black, and silver.</p>
+        <div class="actions">
+          <a class="btn btn-red" href="play-creator.html">Open the Play Creator</a>
+          <a class="btn btn-ghost" href="play-library.html">Browse the playbook</a>
+        </div>
+        <p class="fine">No login. No app to install. Works on the iPad on the bench and the phone in your pocket.</p>
+      </div>
+      <div class="device">
+        <div class="bar"><b>1-3-1 Umbrella</b><span class="live">Live animation</span></div>
+        <svg id="heroRink" role="img" aria-label="Animated 1-3-1 umbrella power play"></svg>
+        <p class="cap" id="heroStep">Step 1: Point fakes the shot and moves it to the flank.</p>
+      </div>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="facts">
+      <div class="fact"><b>17</b><span>Animated systems in the playbook</span></div>
+      <div class="fact"><b>3</b><span>Rink views — full, offensive, defensive</span></div>
+      <div class="fact"><b>60</b><span>Frames a second on playback</span></div>
+      <div class="fact"><b>0</b><span>Logins. It all stays in this browser.</span></div>
+    </div>
+  </div>
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">The bench kit</div>
+        <h2>Everything a coach needs before puck drop.</h2>
+        <p>Four tools, one sheet of ice. Draw it, file it, roll the lines, and walk into practice with the hour already built.</p>
+      </div>
+      <div class="grid g4">
+        <a class="card tool-card" href="play-creator.html">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2"><path d="M6 22l4-10 12-6 2 2-6 12-10 4z"/><path d="M8 24l2 2"/></svg></span>
+          <h3>Play Creator</h3>
+          <p>Drop LW, C, RW, LD, RD, and G on a regulation rink. Skate, carry, pass, shoot, dump, and screen — then play it back.</p>
+          <span class="more">Draw a play</span>
+        </a>
+        <a class="card tool-card" href="play-library.html">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2"><path d="M7 6h14a3 3 0 013 3v17H10a3 3 0 01-3-3V6z"/><path d="M7 23h17"/></svg></span>
+          <h3>Play Library</h3>
+          <p>Seventeen systems: breakouts, forechecks, entries, power play, penalty kill, and faceoffs. Watch them, then make them yours.</p>
+          <span class="more">Open the book</span>
+        </a>
+        <a class="card tool-card" href="line-rotations.html">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2"><circle cx="8" cy="10" r="2.2"/><circle cx="16" cy="10" r="2.2"/><circle cx="24" cy="10" r="2.2"/><path d="M5 22h6M13 22h6M21 22h6"/></svg></span>
+          <h3>Line Rotations</h3>
+          <p>Four forward lines, three pairs, two goalies. Set the periods and the shift, then balance ice time and rest before the game.</p>
+          <span class="more">Roll the lines</span>
+        </a>
+        <a class="card tool-card" href="practice-planner.html">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="#fff" stroke-width="2"><circle cx="16" cy="17" r="8"/><path d="M16 13v4l3 2M12 6h8"/></svg></span>
+          <h3>Practice Planner</h3>
+          <p>Build the hour from the library or your own plays. Minutes, rink zone, and a sheet you can hand to the other coaches.</p>
+          <span class="more">Plan the ice</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Teach it this week</div>
+        <h2>Three systems, already on the sheet.</h2>
+        <p>Hover a rink to watch the play. Open any of them in the library for the full read, the coaching points, and a one-click customise.</p>
+      </div>
+      <div class="grid g3">
+        <a class="card play-card mini-card" data-hover href="play-library.html#umbrella-131">
+          <div class="thumb"><svg data-preview="umbrella-131" aria-label="Umbrella power play"></svg></div>
+          <div class="body"><div class="meta"><span class="tag powerplay">Power play</span><span class="tag">Offensive zone</span></div><h3>1-3-1 Umbrella</h3><p>Point, two flanks, a bumper, and a screen. The seam is the play.</p><span class="more">Watch it</span></div>
+        </a>
+        <a class="card play-card mini-card" data-hover href="play-library.html#high-low-cycle">
+          <div class="thumb"><svg data-preview="high-low-cycle" aria-label="High-low cycle"></svg></div>
+          <div class="body"><div class="meta"><span class="tag offense">Offence</span><span class="tag">Offensive zone</span></div><h3>High-Low Cycle</h3><p>Low becomes high, high becomes low, until the dot shot is there.</p><span class="more">Watch it</span></div>
+        </a>
+        <a class="card play-card mini-card" data-hover href="play-library.html#d-to-d-reverse">
+          <div class="thumb"><svg data-preview="d-to-d-reverse" aria-label="D-to-D reverse breakout"></svg></div>
+          <div class="body"><div class="meta"><span class="tag breakout">Breakout</span><span class="tag">Defensive zone</span></div><h3>D-to-D Reverse</h3><p>Sell the strong side, reverse behind the net, and exit weak.</p><span class="more">Watch it</span></div>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How a practice gets built</div>
+        <h2>Draw it once. <span class="accent">Run it all season.</span></h2>
+        <p>The same play you sketch on the bus is the one your assistants open on the bench. Nothing to install, nothing to sign into.</p>
+      </div>
+      <div class="grid g3">
+        <div class="card" style="background:#141618;color:#fff;border-color:#2A2E33"><h3 style="color:#fff">1. Draw</h3><p>Full ice, offensive zone, or defensive zone. Regulation lines, creases, and nets, so the read looks like the rink you coach on.</p></div>
+        <div class="card" style="background:#141618;color:#fff;border-color:#2A2E33"><h3 style="color:#fff">2. Animate</h3><p>Step it, loop it, slow it down. Coaching notes sit on each frame so the why travels with the route.</p></div>
+        <div class="card" style="background:#141618;color:#fff;border-color:#2A2E33"><h3 style="color:#fff">3. Share</h3><p>Save it here, export JSON or a PNG, copy a link, or print a sheet. Lineups and practice plans work the same way.</p></div>
+      </div>
+    </div>
+  </section>
+  <section>
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>Put the sheet in their hands.</h2>
+          <p>Start from a blank rink or open the umbrella and change it until it sounds like your team.</p>
+        </div>
+        <a class="btn btn-red" href="play-creator.html">Open the Play Creator</a>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="foot-brand" href="index.html"><img src="assets/crest.svg" alt=""><b>Puck Play</b></a>
+      <p>The coaching hub for ice hockey. Draw plays, roll lines, and plan practice. Everything stays in this browser.</p>
+    </div>
+    <div>
+      <h4>Tools</h4>
+      <ul>
+        <li><a href="play-creator.html">Play Creator</a></li>
+        <li><a href="practice-planner.html">Practice Planner</a></li>
+        <li><a href="line-rotations.html">Line Rotations</a></li>
+        <li><a href="play-library.html">Play Library</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Playbook</h4>
+      <ul>
+        <li><a href="play-library.html#d-to-d-reverse">Breakouts</a></li>
+        <li><a href="play-library.html#torpedo-122">Forechecks</a></li>
+        <li><a href="play-library.html#umbrella-131">Power play</a></li>
+        <li><a href="play-library.html#diamond-pk">Penalty kill</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>On the bench</h4>
+      <ul>
+        <li>No account. No install.</li>
+        <li>Add to Home Screen from the browser.</li>
+        <li>Prints clean from every tool.</li>
+        <li>Works offline after the first load.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap legal"><span>Plays, rotations, and practice plans are saved on this device.</span><span>© 2026 Puck Play</span></div>
+</footer>
+<script src="js/rink.js"></script>
+<script src="js/plays.js"></script>
+<script src="js/library.js"></script>
+</body>
+</html>
