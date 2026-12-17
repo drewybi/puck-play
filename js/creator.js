@@ -96,6 +96,7 @@
     ctx.props.innerHTML = "";
     ctx.players.innerHTML = "";
     ctx.overlay.innerHTML = "";
+    if (ctx.goals) ctx.goals.innerHTML = "";
     const sts = states();
     const st = sts[Math.min(cur, sts.length - 1)];
     const f = play.frames[cur];

@@ -229,11 +229,16 @@
     }
     if (opts.mark !== false) watermark(lines, H);
 
+    const goalGlow = el("radialGradient", { id: id + "goal", cx: "50%", cy: "50%", r: "50%" }, defs);
+    el("stop", { offset: "0", "stop-color": "#FF2A3C", "stop-opacity": 0.95 }, goalGlow);
+    el("stop", { offset: "0.45", "stop-color": COL.red, "stop-opacity": 0.55 }, goalGlow);
+    el("stop", { offset: "1", "stop-color": COL.red, "stop-opacity": 0 }, goalGlow);
+    const goals = el("g", { class: "goals", "pointer-events": "none" }, svg);
     const actions = el("g", { class: "actions" }, svg);
     const props = el("g", { class: "props" }, svg);
     const players = el("g", { class: "players" }, svg);
     const overlay = el("g", { class: "overlay" }, svg);
-    return { svg, id, actions, props, players, overlay, H, W, mode, ice: iceG };
+    return { svg, id, actions, props, players, overlay, goals, H, W, mode, ice: iceG };
   };
 
   function lerp(a, b, t) { return a + (b - a) * t; }
@@ -527,6 +532,41 @@
     return null;
   }
 
+  /* Goal detection. Top net: goal line y = 11, mesh back at y = 7. Bottom net (full ice): goal line y = H - 11, back at H - 7.
+     The cage narrows from 3 ft either side of centre at the goal line to 2.3 ft at the back. */
+  function netFor(pt, ctx) {
+    if (!pt) return null;
+    const nets = [{ gy: 11, dir: -1 }];
+    if (ctx.mode === "full") nets.push({ gy: ctx.H - 11, dir: 1 });
+    for (const n of nets) {
+      const d = (pt[1] - n.gy) * n.dir;
+      if (d <= 0.05 || d > 4.1) continue;
+      const half = 3 - 0.7 * Math.min(1, d / 4);
+      if (Math.abs(pt[0] - 42.5) <= half + 0.1) return { gy: n.gy, dir: n.dir, back: n.gy + n.dir * 4 };
+    }
+    return null;
+  }
+
+  function drawGoalLight(ctx, net) {
+    const g = el("g", { class: "goal-light" }, ctx.goals);
+    const lampY = net.back + net.dir * 1.7;
+    const half = 3 - 0.7 * 0.05;
+    const y1 = net.gy + net.dir * 0.15;
+    const y2 = net.back;
+    const hb = 2.3;
+    el("path", {
+      class: "goal-wash",
+      d: "M " + (42.5 - half) + " " + y1 + " L " + (42.5 - hb) + " " + y2 + " L " + (42.5 + hb) + " " + y2 + " L " + (42.5 + half) + " " + y1 + " Z",
+      fill: COL.red
+    }, g);
+    el("ellipse", { class: "goal-glow", cx: 42.5, cy: lampY, rx: 9.5, ry: 5.2, fill: "url(#" + ctx.id + "goal)" }, g);
+    el("circle", { class: "goal-ring", cx: 42.5, cy: lampY, r: 3.1, fill: "none", stroke: COL.silver, "stroke-width": 0.26 }, g);
+    el("rect", { x: 40.1, y: lampY - 1.15, width: 4.8, height: 2.3, rx: 1.15, fill: "#0B0C0F", stroke: COL.silver, "stroke-width": 0.32 }, g);
+    el("rect", { class: "goal-lens", x: 40.55, y: lampY - 0.72, width: 3.9, height: 1.44, rx: 0.72, fill: "#FF1E33" }, g);
+    el("rect", { x: 41.1, y: lampY - 0.5, width: 1.5, height: 0.42, rx: 0.21, fill: "#fff", opacity: 0.55 }, g);
+    return g;
+  }
+
   PP.PlayView = function (svg, play, opts) {
     opts = opts || {};
     const self = this;
@@ -655,6 +695,25 @@
             bp = [q[0], q[1] - lift];
           }
         }
+      }
+      // Goal finish: once a shot's puck has crossed into the net, light the lamp behind that net.
+      let goalNet = null;
+      if (bp && next.loose) {
+        const shotNow = pp && pp.kind === "shot" && (done || u >= 0.92);
+        const resting = !pp && st.loose && !st.holder;
+        if (shotNow || resting) goalNet = netFor(bp, self.ctx);
+      }
+      if (goalNet) {
+        const key = String(goalNet.gy);
+        if (!self._goal || self._goalKey !== key || !self._goal.isConnected) {
+          if (self._goal) self._goal.remove();
+          self._goal = drawGoalLight(self.ctx, goalNet);
+          self._goalKey = key;
+        }
+      } else if (self._goal) {
+        self._goal.remove();
+        self._goal = null;
+        self._goalKey = null;
       }
       if (self._puck) {
         if (!bp) self._puck.setAttribute("opacity", "0");

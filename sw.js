@@ -1,5 +1,5 @@
 /* Puck Play — offline shell. HTML is network-first so a refresh picks up edits. */
-const CACHE = "puck-play-v2";
+const CACHE = "puck-play-v3";
 const PRECACHE = [
   "./",
   "./index.html",

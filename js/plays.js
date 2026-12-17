@@ -193,7 +193,7 @@
         { note: "Puck carrier on the half wall carries low through the corner. The low forward cycles up to the half wall and replaces them. That exchange is the cycle.", moves: [mv("RW", 78, 14, "carry", [82, 28]), mv("C", 66, 44)], puckPlay: null },
         { note: "Corner finds the new player on the wall. Weak-side forward starts to drift toward the net in case the coverage turns its head.", moves: [mv("LW", 40, 22)], puckPlay: pass("RW", "C") },
         { note: "Wall player attacks the inside dot with the puck on their forehand. Net-front player gets to the paint and holds.", moves: [mv("C", 56, 34, "carry"), mv("LW", 46, 18, "screen")], puckPlay: null },
-        { note: "Shot from the dot. If the shot isn't there, the low player is still in the corner for another lap.", moves: [], puckPlay: shot("C", 42.5, 13) }
+        { note: "Shot from the dot. If the shot isn't there, the low player is still in the corner for another lap.", moves: [], puckPlay: shot("C", 41.4, 8.4) }
       ],
       points: [
         "Cycle on the puck side. The weak side stays patient until the defence over-rotates.",
@@ -219,7 +219,7 @@
         { note: "Carry the puck just over the blue line with your body between the puck and the gap. The trailer is already in the lane, not still at centre ice.", moves: [mv("RW", 62, 70, "carry"), mv("C", 58, 80), mv("LW", 18, 64)], puckPlay: null },
         { note: "Leave it. The drop is a short pass backward into the trailer's stick, early enough that the defender chasing the carrier is already past it.", moves: [], puckPlay: pass("RW", "C", true) },
         { note: "Trailer walks it into the slot with a head of steam. The original carrier drives the net and the far wing attacks the back post.", moves: [mv("C", 50, 44, "carry"), mv("RW", 72, 22, "skate", [78, 46]), mv("LW", 24, 30)], puckPlay: null },
-        { note: "Shot from the high slot once the net drive has pulled a defender. Far-side forward finishes on the paint.", moves: [mv("LW", 40, 18, "screen")], puckPlay: shot("C", 42.5, 13) }
+        { note: "Shot from the high slot once the net drive has pulled a defender. Far-side forward finishes on the paint.", moves: [mv("LW", 40, 18, "screen")], puckPlay: shot("C", 41.5, 8.6) }
       ],
       points: [
         "The drop has to be a pass, not a dead puck in the neutral zone.",
@@ -244,7 +244,8 @@
       frames: [
         { note: "The overload is real: three forwards on one side, puck on the wall, point ready. Bump it up to the weak-side D, who is the quiet player in this look.", moves: [mv("LW", 58, 44)], puckPlay: pass("RW", "RD") },
         { note: "As the defence leans to the pile, the third forward cuts under them all the way to the back post. The point walks down to change the angle.", moves: [mv("LW", 30, 16, "skate", [40, 32]), mv("RD", 52, 50, "carry"), mv("C", 74, 14)], puckPlay: null },
-        { note: "Pass to the backdoor, on the ice, through the seam under the defence. The low decoy stays on the strong-side post so someone is still there if it comes back.", moves: [], puckPlay: pass("RD", "LW") }
+        { note: "Pass to the backdoor, on the ice, through the seam under the defence. The low decoy stays on the strong-side post so someone is still there if it comes back.", moves: [], puckPlay: pass("RD", "LW") },
+        { note: "One-touch tap-in. LW buries it first time, far side into the back of the net, before the goalie can push across.", moves: [], puckPlay: shot("LW", 43.6, 8.4) }
       ],
       points: [
         "Don't cut early. The overload has to hold for a second or the weak side is covered before you arrive.",
@@ -269,7 +270,7 @@
       frames: [
         { note: "Point fakes the shot and moves it to the one-timer flank. Net-front gets on the paint. Bumper seals the middle so a killer can't slide through.", moves: [mv("RD", 44, 18, "screen"), mv("C", 44, 40)], puckPlay: pass("LD", "RW") },
         { note: "The flank doesn't force the one-timer into a stick. Short bump through the seam to the bumper once the killer steps out.", moves: [mv("X3", 64, 48), mv("X1", 42, 52)], puckPlay: pass("RW", "C") },
-        { note: "Bumper shot, quick, before the recovery. Screen holds and doesn't turn to watch the puck.", moves: [], puckPlay: shot("C", 42.5, 13) }
+        { note: "Bumper shot, quick, before the recovery. Screen holds and doesn't turn to watch the puck.", moves: [], puckPlay: shot("C", 41.5, 8.4) }
       ],
       points: [
         "The flank has two looks: shoot it, or the bump. Hunting only the one-timer makes the kill's job easy.",
@@ -295,7 +296,7 @@
         { note: "Puck starts behind the net. Play it to the goal-line forward and let the net-front screen take the goalie's eyes.", moves: [mv("LW", 46, 18, "screen")], puckPlay: pass("C", "RW") },
         { note: "Walk it up the wall. The box has to choose: stay on the goal line or go with you. The circle forward slides into the shooting lane while they decide.", moves: [mv("RW", 74, 34, "carry"), mv("RD", 58, 40)], puckPlay: null },
         { note: "Once a killer steps up the wall, the down-low pass back to the circle is the play.", moves: [mv("X2", 70, 32)], puckPlay: pass("RW", "RD") },
-        { note: "One-timer from the top of the circle. Low screen stays.", moves: [], puckPlay: shot("RD", 42.5, 13) }
+        { note: "One-timer from the top of the circle. Low screen stays.", moves: [], puckPlay: shot("RD", 41.4, 8.4) }
       ],
       points: [
         "The goal-line player has to be a threat to walk it out, or the box never moves.",
@@ -320,7 +321,7 @@
       frames: [
         { note: "Flank hits the bumper through the seam between the high killer and the strong-side killer. The bumper does not drift down to help the pass.", moves: [mv("X2", 22, 50)], puckPlay: pass("LW", "C") },
         { note: "One touch, far side. The bumper's job is the extra passer, not a hero shot, when the far flank is alone.", moves: [mv("X1", 36, 48), mv("RW", 70, 44)], puckPlay: pass("C", "RW") },
-        { note: "Far-side one-timer. Net-front ties up the stick in front of the goalie.", moves: [mv("RD", 44, 18, "screen")], puckPlay: shot("RW", 42.5, 13) }
+        { note: "Far-side one-timer. Net-front ties up the stick in front of the goalie.", moves: [mv("RD", 44, 18, "screen")], puckPlay: shot("RW", 41.3, 8.5) }
       ],
       points: [
         "The seam is the ice between two killers, not the ice beside them. Wait until a stick leaves the lane.",
@@ -394,7 +395,7 @@
       props: [],
       frames: [
         { note: "Win it backward. Centre pulls the puck to the shooter at the top of the circle. Net-front winger leaves on the win and gets to the paint. Boards winger ties up a stick.", moves: [mv("LW", 46, 18, "screen"), mv("RW", 76, 28, "screen")], puckPlay: pass("C", "RD") },
-        { note: "One-timer immediately. The play is the first touch, not a walk and a reset.", moves: [], puckPlay: shot("RD", 42.5, 13) }
+        { note: "One-timer immediately. The play is the first touch, not a walk and a reset.", moves: [], puckPlay: shot("RD", 41.4, 8.4) }
       ],
       points: [
         "The centre's job is the win back, not a shot of their own.",
@@ -419,7 +420,7 @@
       frames: [
         { note: "On the win, bump it past the dot into space on the wall and go. The winger times the leave so they're not offside and not flat-footed.", moves: [mv("RW", 70, 62), mv("LW", 36, 60)], puckPlay: dump("C", 70, 62, [68, 74]) },
         { note: "Winger gathers it inside the blue line and attacks the slot with speed. Far wing drives the back post. Centre joins late as the third player.", moves: [mv("RW", 56, 36, "carry"), mv("LW", 34, 22), mv("C", 60, 66)], puckPlay: null },
-        { note: "Shot from the slot before the defence can square up. Back-post player is there for a rebound, not for a curl.", moves: [], puckPlay: shot("RW", 42.5, 13) }
+        { note: "Shot from the slot before the defence can square up. Back-post player is there for a rebound, not for a curl.", moves: [], puckPlay: shot("RW", 41.3, 8.5) }
       ],
       points: [
         "The bump has to be forward. A pass to a standing winger lets their centre recover.",
